@@ -15,6 +15,8 @@ import { StatsCards } from "@/components/incident/StatsCard";
 import { InputSection } from "@/components/incident/InputSection";
 import { OutputSection } from "@/components/incident/OutputSection";
 
+const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const IncidentAutomation = () => {
   const [inputText, setInputText] = useState("");
   const [resultText, setResultText] = useState("");
@@ -82,10 +84,9 @@ const IncidentAutomation = () => {
     }, 300);
 
     try {
-      const response = await axios.post(
-        "http://localhost:5001/api/process-incident",
-        { dataRaw: inputText }
-      );
+      const response = await axios.post(`${baseUrl}/api/process-incident`, {
+        dataRaw: inputText,
+      });
       clearInterval(interval);
       setProgressVal(100);
       setResultText(response.data.result);
